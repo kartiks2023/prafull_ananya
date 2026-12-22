@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --font-sans: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+
+  --color-paper: #fff8f6;
+  --color-paper-deep: #f7ecea;
+  --color-card: #ffffff;
+  --color-blush: #f6dbe1;
+  --color-rose: #b76e79;
+  --color-rose-deep: #7a3e49;
+  --color-ink: #3a2428;
+  --color-muted: #6f5459;
+  --color-line: #eadfdc;
+  --color-gold: #e7c66d;
+  --color-veil: rgba(0, 0, 0, 0.6);
+  --color-shade: rgba(32, 18, 20, 0.92);
+
+  --radius-shell: 2.25rem;
+  --tracking-invitation: 0.22em;
+  --shadow-soft: 0 22px 50px -34px rgb(58 36 40 / 0.55);
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.portrait-frame {
+  width: min(100%, 34vh);
+}
+
+@media (min-width: 768px) {
+  .portrait-frame {
+    width: 100%;
+    max-width: 28rem;
+  }
+}
+
+.photo-frame img {
+  transition: transform 500ms var(--ease-smooth);
+}
+
+@media (hover: hover) {
+  .photo-frame:hover img {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.rise {
+  animation: rise 700ms var(--ease-smooth) both;
+}
+
+.wish-card {
+  animation: rise 500ms var(--ease-smooth) both;
+}
+
+@keyframes thanks-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.thanks-in {
+  animation: thanks-in 500ms var(--ease-smooth) both;
+}
+
+@keyframes heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.heart-beat {
+  animation: heart-beat 1.4s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: sparkle 1.6s ease-in-out infinite;
+}
+
+.lightbox-photo {
+  max-width: min(92vw, 920px);
+  max-height: 82dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .wish-card,
+  .thanks-in,
+  .heart-beat,
+  .sparkle,
+  .photo-frame img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

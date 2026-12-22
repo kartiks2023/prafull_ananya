@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Ananya & Parth",
+      "hasCanvas": false,
+      "bodyTextLen": 82,
+      "bodyTextHash": "9de3e8e64350475529225ecbd307705602b7b6ab970acd4c64eee3474bdec11b",
+      "bodyTextPrefix": "YOU ARE INVITED Ananya & Parth Together Forever 26 December 2026",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Ananya & Parth",
+      "hasCanvas": false,
+      "bodyTextLen": 82,
+      "bodyTextHash": "9de3e8e64350475529225ecbd307705602b7b6ab970acd4c64eee3474bdec11b",
+      "bodyTextPrefix": "YOU ARE INVITED Ananya & Parth Together Forever 26 December 2026",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
